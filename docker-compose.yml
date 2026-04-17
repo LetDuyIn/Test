@@ -1,0 +1,15 @@
+services:
+  protech-db:
+    image: mysql:8.0
+    container_name: protech-mysql-container
+    restart: always
+    environment:
+      MYSQL_DATABASE: ${MYSQL_DATABASE}
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD}
+    ports:
+      - "3307:3306"
+    volumes:
+      - protech_data:/var/lib/mysql
+
+volumes:
+  protech_data:

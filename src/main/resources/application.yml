@@ -1,0 +1,31 @@
+spring:
+  application:
+    name: ${SPRING_APPLICATION_NAME:backend}
+
+  datasource:
+    url: jdbc:mysql://${MYSQL_HOST:localhost}:${MYSQL_PORT:3307}/${MYSQL_DATABASE:protech_db}?useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=Asia/Ho_Chi_Minh
+    username: root
+    password: ${MYSQL_ROOT_PASSWORD}
+    driver-class-name: com.mysql.cj.jdbc.Driver
+
+  jpa:
+    database-platform: org.hibernate.dialect.MySQL8Dialect
+    show-sql: ${SPRING_JPA_SHOW_SQL:false}
+    hibernate:
+      ddl-auto: ${SPRING_JPA_HIBERNATE_DDL_AUTO:update}
+    properties:
+      hibernate:
+        "[format_sql]": ${SPRING_JPA_SHOW_SQL:false}
+
+app:
+  frontend-url: ${APP_FRONTEND_URL:http://localhost:5173}
+  verification:
+    expired-minutes: ${APP_VERIFICATION_EXPIRED_MINUTES:15}
+
+resend:
+  api-key: ${RESEND_API_KEY}
+  from-email: ${RESEND_FROM_EMAIL:noreply@example.com}
+
+jwt:
+  secret: ${JWT_SECRET:DayLaCaiKhoaChinhSieuKinDaiMotCachKhongCanThiet}
+  expiration: ${JWT_EXPIRATION:86400000}
